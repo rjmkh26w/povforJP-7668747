@@ -196,7 +196,8 @@ nav ul a:hover{color:var(--metal)}
 .demo{background:var(--navy-2);color:#e7eaf2;position:relative;overflow:hidden}
 .demo h2{color:#fff}
 .demo p.lead{color:var(--muted-d)}
-.demo-grid{display:grid;grid-template-columns:330px 1fr;gap:34px;margin-top:60px;align-items:start}
+.demo-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:34px;margin-top:60px;align-items:start}
+.demo-grid>*,.split>*,.facts-grid>*,.hero .wrap>*{min-width:0}
 .panel{border:1px solid var(--line-d);padding:28px;background:rgba(255,255,255,.025)}
 .panel h3{font-size:26px;color:#fff;margin-bottom:6px}
 .panel p.s{font-size:13.5px;color:var(--muted-d);margin-bottom:20px}
