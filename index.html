@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of View · JP 7668747 B2 | Robert James Mark Hain</title>
+<meta name="description" content="JP 7668747 B2: System and method for Proof of View via blockchain. A granted Japanese patent by Robert James Mark Hain (RJ Mark).">
+<meta name="theme-color" content="#14213D">
+<meta property="og:title" content="Proof of View · JP 7668747 B2">
+<meta property="og:description" content="Making video views provable. A granted Japanese patent by Robert James Mark Hain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213D; --navy-2:#0f1a31; --navy-3:#1c2c50; --ink:#121a2c;
+  --metal:#C2A36B; --metal-2:#C2A36B;
+  --metal-soft:color-mix(in srgb,var(--metal) 14%,#fff);
+  --ivory:#F8F6F1; --line:#e3ded2; --line-d:rgba(255,255,255,.12); --muted:#5f6779; --muted-d:#9aa4ba;
+  --ok:#2f7d5b; --bad:#a8413a;
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif; --sans:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.7;font-size:16.5px;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--metal);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--metal);display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:36px;height:1px;background:var(--metal)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.005em}
+h2{font-size:clamp(38px,4.6vw,60px);margin:.45em 0 .5em;color:var(--navy)}
+h2 em,h1 em{font-style:italic;color:var(--metal)}
+p.lead{font-size:18px;color:var(--muted);max-width:60ch;font-weight:300}
+section{padding:130px 0}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--metal),transparent);opacity:.5}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;color:#fff}
+nav.scrolled{background:rgba(15,26,49,.94);backdrop-filter:blur(12px);border-color:var(--line-d)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .mark{width:38px;height:38px;border:1px solid var(--metal);display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--metal);transform:rotate(45deg)}
+.brand .mark span{transform:rotate(-45deg)}
+.brand .nm{font-family:var(--serif);font-size:20px;letter-spacing:.02em;line-height:1.1}
+.brand .nm small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted-d)}
+nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+nav ul a{text-decoration:none;color:#c9cfdc;transition:color .25s}
+nav ul a:hover{color:var(--metal)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s;border:1px solid var(--navy);cursor:pointer;font-family:var(--sans);border-radius:0;background:transparent}
+.btn-metal{background:var(--metal);border-color:var(--metal);color:var(--navy-2)}
+.btn-metal:hover{background:transparent;color:var(--metal)}
+.btn-line{color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-line:hover{border-color:var(--metal);color:var(--metal)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:transparent;color:var(--navy)}
+.btn-ghost{color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn-sm{padding:11px 18px;font-size:11px}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 700px at 78% 40%,var(--navy-3),var(--navy-2) 60%);color:#fff;padding:170px 0 120px;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(circle at 70% 50%,#000,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;width:100%}
+.hero h1{font-size:clamp(54px,7.4vw,108px);font-weight:400;margin:28px 0 30px;color:#fff}
+.hero p.lead{color:var(--muted-d);font-size:19px}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin:44px 0 46px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.meta div{padding:18px 34px 18px 0;margin-right:34px;border-right:1px solid var(--line-d)}
+.meta div:last-child{border-right:0;margin-right:0}
+.meta small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted-d);margin-bottom:4px}
+.meta b{font-family:var(--serif);font-weight:500;font-size:21px;color:#fff}
+.meta .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fc79a;margin-right:8px;vertical-align:3px;box-shadow:0 0 0 4px rgba(95,199,154,.18)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:1/1}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.seal{position:absolute;right:2%;bottom:6%;width:118px;height:118px;border-radius:50%;border:1px solid var(--metal);display:grid;place-items:center;text-align:center;color:var(--metal);background:rgba(15,26,49,.6);backdrop-filter:blur(4px)}
+.seal:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--metal) 55%,transparent)}
+.seal b{font-family:var(--serif);font-size:25px;font-weight:500;display:block;line-height:1}
+.seal small{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;display:block;margin-top:6px}
+.scroll-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-d);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue:after{content:"";width:1px;height:42px;background:linear-gradient(var(--metal),transparent);animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* INTRO / PROBLEM */
+.intro .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+.quote{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.25;color:var(--navy);font-style:italic;border-left:1px solid var(--metal);padding-left:34px}
+.intro .wrap.pl{display:block}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.pillar{padding:38px 34px 0 0}
+.pillar+.pillar{padding-left:34px;border-left:1px solid var(--line)}
+.pillar .num{font-family:var(--serif);font-size:15px;color:var(--metal);font-style:italic}
+.pillar h3{font-size:30px;color:var(--navy);margin:10px 0 12px}
+.pillar p{color:var(--muted);font-size:15.5px;font-weight:300}
+
+/* STEPS */
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;counter-reset:s}
+.step{padding:0 30px 0 0;position:relative}
+.step+.step{padding-left:30px;border-left:1px solid var(--line)}
+.step .ico{width:56px;height:56px;margin-bottom:26px}
+.step .ico *{vector-effect:non-scaling-stroke}
+.step .n{font-size:10.5px;letter-spacing:.3em;color:var(--metal);font-weight:600}
+.step h3{font-size:30px;margin:8px 0 12px;color:var(--navy)}
+.step p{font-size:15px;color:var(--muted);font-weight:300}
+
+/* DEMO */
+.demo{background:var(--navy-2);color:#e7eaf2;position:relative;overflow:hidden}
+.demo h2{color:#fff}
+.demo p.lead{color:var(--muted-d)}
+.demo-grid{display:grid;grid-template-columns:330px 1fr;gap:34px;margin-top:60px;align-items:start}
+.panel{border:1px solid var(--line-d);padding:28px;background:rgba(255,255,255,.025)}
+.panel h3{font-size:26px;color:#fff;margin-bottom:6px}
+.panel p.s{font-size:13.5px;color:var(--muted-d);margin-bottom:20px}
+.panel p.s b{color:var(--metal)}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.panel .btn{color:#fff;border-color:rgba(255,255,255,.3)}
+.panel .btn:hover{border-color:var(--metal);color:var(--metal)}
+.panel .btn.btn-metal{color:var(--navy-2);border-color:var(--metal)}
+.panel .btn.btn-metal:hover{color:var(--metal)}
+.log{font-family:var(--mono);font-size:11.5px;max-height:210px;overflow:auto;border-top:1px solid var(--line-d);margin-top:16px;padding-top:12px;color:var(--muted-d)}
+.log div{padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log div.new{color:#fff;animation:flash 1.2s}
+@keyframes flash{from{color:var(--metal)}}
+.chain{display:flex;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;scrollbar-color:var(--metal) transparent}
+.block{flex:0 0 240px;border:1px solid var(--line-d);background:rgba(255,255,255,.03);padding:18px;font-family:var(--mono);font-size:11px;scroll-snap-align:start;transition:border-color .4s,box-shadow .4s;animation:pop .5s ease;color:#d9deea}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.block.ok{border-color:color-mix(in srgb,#5fc79a 45%,transparent)}
+.block.broken{border-color:#e0675d;box-shadow:0 0 0 3px rgba(224,103,93,.15),0 0 40px rgba(224,103,93,.12)}
+.block .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--serif);font-size:20px;color:#fff}
+.block .st{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px}
+.block.ok .st{color:#5fc79a;border:1px solid rgba(95,199,154,.4)}
+.block.broken .st{color:#e0675d;border:1px solid rgba(224,103,93,.5)}
+.block label{display:block;color:var(--muted-d);font-family:var(--sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:9px}
+.block code{display:block;word-break:break-all;color:var(--metal)}
+.block .items{margin-top:12px;border-top:1px solid var(--line-d);padding-top:8px;max-height:104px;overflow:auto}
+.block .items span{display:block;cursor:pointer;padding:2px 4px;transition:background .2s}
+.block .items span:hover{background:rgba(255,255,255,.07)}
+.block .items span.t{color:#e0675d;text-decoration:line-through}
+.link{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--metal)}
+.empty{color:var(--muted-d);padding:46px;border:1px dashed var(--line-d);text-align:center;width:100%}
+.verdict{margin-top:4px;font-size:14.5px;padding:16px 20px;border:1px solid var(--line-d)}
+.verdict.good{border-color:rgba(95,199,154,.4);color:#5fc79a}
+.verdict.badv{border-color:rgba(224,103,93,.5);color:#e0675d}
+.hint{font-size:12.5px;color:var(--muted-d);margin-top:12px;font-style:italic}
+
+/* FEATURE */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
+.flow{border-top:1px solid var(--line)}
+.flow-item{display:grid;grid-template-columns:70px 1fr;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s}
+.flow-item:hover{padding-left:12px}
+.flow-item .k{font-family:var(--serif);font-size:38px;color:var(--metal);line-height:1;font-style:italic}
+.flow-item h4{font-size:25px;color:var(--navy)}
+.flow-item p{font-size:15px;color:var(--muted);font-weight:300}
+.calc{margin-top:46px;background:#fff;border:1px solid var(--line);padding:30px;position:relative}
+.calc:before{content:"";position:absolute;inset:6px;border:1px solid var(--metal-soft);pointer-events:none}
+.calc h4{font-size:26px;color:var(--navy);margin-bottom:4px}
+.calc .s{font-size:13px;color:var(--muted);margin-bottom:22px}
+.calc label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.calc label b{font-family:var(--mono);letter-spacing:0;color:var(--navy);font-size:13px}
+.calc input[type=range]{width:100%;accent-color:var(--metal);margin-top:8px}
+.calc .out{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid var(--line)}
+.calc .out div{padding:18px 0 0}
+.calc .out div+div{padding-left:22px;border-left:1px solid var(--line)}
+.calc .out small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.calc .out b{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--navy)}
+
+/* FACTS */
+.facts{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px}
+dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--navy)}
+dt,dd{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
+dt{color:var(--muted);padding-right:30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center}
+dd{font-family:var(--serif);font-size:20px;color:var(--navy);text-align:right}
+.timeline{position:relative;margin:44px 0 36px;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--metal);opacity:.5}
+.tl{position:relative;padding-bottom:24px}
+.tl:before{content:"";position:absolute;left:-34px;top:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--ivory);border:1px solid var(--metal)}
+.tl.key:before{background:var(--metal)}
+.tl b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--metal);display:block}
+.tl span{font-family:var(--serif);font-size:21px;color:var(--navy)}
+
+/* PORTFOLIO */
+.family{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.fam{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 28px;text-decoration:none;transition:background .3s;display:block;position:relative;background:#fff}
+.fam:hover{background:var(--metal-soft)}
+.fam.current{background:var(--navy);color:#fff}
+.fam.current .no{color:#fff}.fam.current .d{color:var(--muted-d)}
+.fam .c{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--metal);font-weight:600}
+.fam .no{font-family:var(--serif);font-size:25px;color:var(--navy);margin:6px 0 2px}
+.fam .d{font-size:13px;color:var(--muted)}
+.fam .arr{position:absolute;right:22px;top:24px;color:var(--metal);opacity:0;transition:opacity .3s,transform .3s}
+.fam:hover .arr{opacity:1;transform:translate(3px,-3px)}
+
+/* INVENTOR */
+.inventor{background:var(--navy-2);color:#e7eaf2;position:relative;overflow:hidden}
+.inventor .wrap{display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center}
+.monogram{width:260px;height:320px;border:1px solid var(--metal);display:grid;place-items:center;position:relative}
+.monogram:before{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--metal) 35%,transparent)}
+.monogram b{font-family:var(--serif);font-size:110px;font-weight:400;color:var(--metal);line-height:1}
+.monogram small{position:absolute;bottom:30px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted-d)}
+.inventor h2{color:#fff}
+.inventor p{color:var(--muted-d);max-width:62ch;margin-bottom:16px;font-weight:300;font-size:17px}
+.credentials{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:44px;margin:34px 0 40px}
+.credentials b{display:block;font-family:var(--serif);font-size:44px;font-weight:400;color:var(--metal);line-height:1}
+.credentials small{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
+
+footer{background:var(--navy-2);color:var(--muted-d);border-top:1px solid var(--line-d);padding:46px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid var(--metal)}
+footer .disc{font-size:12px;max-width:68ch;margin-top:10px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+@media (max-width:980px){
+  .hero .wrap,.split,.facts-grid,.demo-grid,.inventor .wrap,.intro .wrap{grid-template-columns:1fr;gap:50px}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 0}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .pillars{grid-template-columns:1fr}.pillar+.pillar{padding-left:0;border-left:0}
+  .family{grid-template-columns:1fr 1fr}
+  nav ul{display:none}
+  section{padding:90px 0}
+  .meta{grid-template-columns:1fr}.meta div{border-right:0;border-bottom:1px solid var(--line-d)}
+  .monogram{width:180px;height:220px}.monogram b{font-size:76px}
+  .hero-art{max-width:420px}
+}
+@media (max-width:560px){.family,.steps{grid-template-columns:1fr}.step+.step{padding-left:0;border-left:0}.credentials{grid-template-columns:1fr;gap:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"><span>RJ</span></span><span class="nm">Proof of View<small>JP 7668747 B2</small></span></a>
+    <ul>
+      <li><a href="#intro">Overview</a></li>
+      <li><a href="#how">Method</a></li>
+      <li><a href="#demo">Demonstration</a></li>
+      <li><a href="#facts">Patent</a></li>
+      <li><a href="#inventor">Inventor</a></li>
+    </ul>
+    <a class="btn btn-line btn-sm" href="https://patents.google.com/patent/JP7668747B2/en" target="_blank" rel="noopener">Read the patent ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow reveal">Japanese patent · JP 7668747 B2</div>
+      <h1 class="reveal d1">Every view,<br><em>provable.</em></h1>
+      <p class="lead reveal d2">A system and method for Proof of View via blockchain. Video views are logged, grouped, hashed and written to a public ledger, so anyone can check that a view count has not been changed after the fact.</p>
+      <div class="meta reveal d3">
+        <div><small>Status</small><b><span class="live"></span>Granted</b></div>
+        <div><small>Granted</small><b>25 Apr 2025</b></div>
+        <div><small>Inventor</small><b>R J M Hain</b></div>
+      </div>
+      <div class="cta reveal d3">
+        <a class="btn btn-metal" href="#demo">View the demonstration</a>
+        <a class="btn btn-line" href="#facts">Patent particulars</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+<circle cx="250" cy="250" r="240" fill="none" stroke="rgba(255,255,255,.08)"/>
+<circle cx="250" cy="250" r="185" fill="none" stroke="rgba(255,255,255,.10)" stroke-dasharray="2 7"/>
+<circle cx="250" cy="250" r="240" fill="none" stroke="#C2A36B" stroke-width="1" stroke-dasharray="60 1448" opacity=".9"><animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="14s" repeatCount="indefinite"/></circle>
+<g id="orbit"></g><circle cx="250" cy="250" r="104" fill="#0f1a31" stroke="#C2A36B" stroke-width="1"/><circle cx="250" cy="250" r="94" fill="none" stroke="#C2A36B" stroke-opacity=".35" stroke-dasharray="3 5"><animateTransform attributeName="transform" type="rotate" from="360 250 250" to="0 250 250" dur="40s" repeatCount="indefinite"/></circle><path d="M232 214 L290 250 L232 286 Z" fill="none" stroke="#C2A36B" stroke-width="1.5"/><path d="M238 226 L274 250 L238 274 Z" fill="#C2A36B"/></svg>
+      <div class="seal"><div><b>特許</b><small>Japan · 2025</small></div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section class="intro" id="intro">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The problem</div>
+      <h2>A view count is only <em>a claim.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <p class="quote">Advertisers pay for views and creators are valued by them, yet the numbers usually sit in one private database that no one else can check.</p>
+      <p class="lead" style="margin-top:30px">Bots and replayed traffic make that worse. Proof of View answers it by turning view records into tamper-evident data that an outside party can verify for themselves.</p>
+    </div>
+  </div>
+  <div class="wrap pl">
+    <div class="pillars reveal">
+      <div class="pillar"><span class="num">i.</span><h3>Unverifiable</h3><p>Most view logs can be edited by whoever holds them, and outsiders cannot tell.</p></div>
+<div class="pillar"><span class="num">ii.</span><h3>Costly</h3><p>Fake or inflated views drain advertising budgets and distort what content is worth.</p></div>
+<div class="pillar"><span class="num">iii.</span><h3>Checkable</h3><p>Hashes on a public blockchain let anyone confirm the record has not changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The method</div>
+      <h2>From a single view to a <em>public proof.</em></h2>
+      <p class="lead">Four moves take raw viewing activity and make it checkable by anyone, without trusting the platform that recorded it.</p>
+    </div>
+    <div class="steps reveal d1">
+      <div class="step"><svg class="ico" viewBox="0 0 56 56"><rect x="6" y="12" width="44" height="32" stroke="#14213D" stroke-width="1.2" fill="none"/><path d="M24 21l11 7-11 7z" fill="#C2A36B"/></svg><span class="n">STEP 01</span><h3>Record</h3><p>Each view is logged with its details, including a unique user ID, as it happens.</p></div>
+<div class="step"><svg class="ico" viewBox="0 0 56 56"><rect x="8" y="8" width="18" height="18" stroke="#14213D" stroke-width="1.2" fill="none"/><rect x="30" y="8" width="18" height="18" stroke="#14213D" stroke-width="1.2" fill="none"/><rect x="8" y="30" width="18" height="18" stroke="#14213D" stroke-width="1.2" fill="none"/><rect x="30" y="30" width="18" height="18" fill="#C2A36B"/></svg><span class="n">STEP 02</span><h3>Chunk</h3><p>View records are written into database chunks rather than one at a time.</p></div>
+<div class="step"><svg class="ico" viewBox="0 0 56 56"><circle cx="28" cy="28" r="21" stroke="#14213D" stroke-width="1.2" fill="none"/><path d="M22 18l-3 20M34 18l-3 20M16 24h24M15 32h24" stroke="#C2A36B" stroke-width="1.4"/></svg><span class="n">STEP 03</span><h3>Hash</h3><p>Each chunk is hashed. Change a single record and the fingerprint no longer matches.</p></div>
+<div class="step"><svg class="ico" viewBox="0 0 56 56"><rect x="3" y="20" width="14" height="16" stroke="#14213D" stroke-width="1.2" fill="none"/><rect x="21" y="20" width="14" height="16" stroke="#14213D" stroke-width="1.2" fill="none"/><rect x="39" y="20" width="14" height="16" fill="#C2A36B"/></svg><span class="n">STEP 04</span><h3>Anchor</h3><p>The hash is appended to a block on a publicly available blockchain for later comparison.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Interactive demonstration</div>
+      <h2>Try to <em>fake a view.</em></h2>
+      <p class="lead">Add views, seal them into blocks, then click any view inside a block to alter it and watch the proof break.</p>
+    </div>
+    <div class="demo-grid reveal d1">
+      <div class="panel">
+        <h3>View log</h3>
+        <p class="s">Pending, awaiting seal: <b id="pendingCount">0</b></p>
+        <div class="row">
+          <button class="btn btn-sm" id="addOne">+ view</button>
+          <button class="btn btn-sm" id="addTen">+10</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-metal btn-sm" id="seal">Seal into block</button>
+          <button class="btn btn-sm" id="reset">Reset</button>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+      <div>
+        <div class="chain" id="chain"></div>
+        <div class="verdict" id="verdict">Waiting for the first block.</div>
+        <p class="hint">A simplified illustration of the idea, using real SHA-256 hashing in your browser. It is not the patented implementation itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feature">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Beyond verification</div>
+      <h2>Verified views give a channel <em>real value.</em></h2>
+      <p class="lead" style="margin-top:0px">The claims go further than proof. They also cover a method for a channel stake marketplace, where a content channel's value is based on its verified views.</p><p class="lead" style="margin-top:16px">Stake offerings are generated from that value and issued, with smart contracts handling the terms. Creators gain a way to fund growth, and backers get a share tied to numbers they can check.</p>
+      <div class="calc">
+  <h4>Illustrative stake calculator</h4>
+  <p class="s">Example figures only. They show the principle, not a valuation method from the patent.</p>
+  <label>Verified views <b id="oViews"></b></label><input type="range" id="cViews" min="10000" max="20000000" step="10000" value="2500000">
+  <label>Value per 1,000 verified views <b id="oRate"></b></label><input type="range" id="cRate" min="1" max="40" step="1" value="8">
+  <label>Stake offered <b id="oPct"></b></label><input type="range" id="cPct" min="1" max="49" step="1" value="10">
+  <div class="out"><div><small>Channel value</small><b id="oVal"></b></div><div><small>Stake offering</small><b id="oStake"></b></div></div>
+</div>
+    </div>
+    <div class="flow reveal d1">
+      <div class="flow-item"><span class="k">I</span><div><h4>Verified views</h4><p>View data, proven against the blockchain.</p></div></div>
+<div class="flow-item"><span class="k">II</span><div><h4>Channel value</h4><p>The channel is valued on views that have been verified, not claimed.</p></div></div>
+<div class="flow-item"><span class="k">III</span><div><h4>Stake offering</h4><p>Stakes in the channel are generated from that value.</p></div></div>
+<div class="flow-item"><span class="k">IV</span><div><h4>Smart-contract issue</h4><p>Stakes are issued to backers under automated, transparent terms.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="facts">
+  <div class="wrap facts-grid">
+    <div class="reveal">
+      <div class="eyebrow">Patent particulars</div>
+      <h2>On the <em>record.</em></h2>
+      <p class="lead">Granted by the Japan Patent Office and held by the inventor personally, with no ownership transfers recorded.</p>
+      <div class="timeline">
+        <div class="tl"><b>Feb 2018</b><span>Proof of View family first filed</span></div>
+<div class="tl"><b>4 Mar 2021</b><span>Priority date (Google Patents)</span></div>
+<div class="tl"><b>17 Mar 2021</b><span>Japanese application filed</span></div>
+<div class="tl key"><b>25 Apr 2025</b><span>Granted as JP 7668747 B2</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-dark btn-sm" href="https://patents.google.com/patent/JP7668747B2/en" target="_blank" rel="noopener">Google Patents ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://eureka.patsnap.com/patent-JP7668747B2" target="_blank" rel="noopener">Patsnap ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://robertjamesmarkhain.com/patents/jp7668747b2/" target="_blank" rel="noopener">On RJ's site ↗</a>
+      </div>
+    </div>
+    <dl class="reveal d1">
+      <dt>Title</dt><dd>System and method for Proof of View via blockchain</dd>
+<dt>Number</dt><dd>JP 7668747 B2</dd>
+<dt>Application</dt><dd>JP2021566330A</dd>
+<dt>Office</dt><dd>Japan Patent Office</dd>
+<dt>Status</dt><dd>Granted · Active</dd>
+<dt>Granted</dt><dd>25 April 2025</dd>
+<dt>Inventor</dt><dd>Robert James Mark Hain (sole)</dd>
+<dt>Owner</dt><dd>Robert James Mark Hain</dd>
+<dt>Transfers</dt><dd>None recorded</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The portfolio</div>
+      <h2>One inventor. <em>Nine granted patents.</em></h2>
+      <p class="lead">Proof of View sits within a worldwide portfolio across four patent offices, every one naming Robert James Mark Hain as sole inventor.</p>
+    </div>
+    <div class="family reveal d1">
+      <a class="fam current" href="https://robertjamesmarkhain.com/patents/jp7668747b2/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">Japan · this patent</div><div class="no">JP 7668747 B2</div><div class="d">Proof of View · 2025</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/kr102487569b1/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">South Korea</div><div class="no">KR 102487569 B1</div><div class="d">Proof of View · 2023</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/kr102776300b1/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">South Korea</div><div class="no">KR 102776300 B1</div><div class="d">Proof of View · 2025</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/ea047944b1/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">Eurasia</div><div class="no">EA 047944 B1</div><div class="d">Proof of View (NFT) · 2024</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/ea045316b1/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">Eurasia</div><div class="no">EA 045316 B1</div><div class="d">Proof of View · 2023</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/us10956931b2/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">United States</div><div class="no">US 10956931 B2</div><div class="d">Proof of View · 2021</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/us11139977b2/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">United States</div><div class="no">US 11139977 B2</div><div class="d">Proof of View · 2021</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/us12015712b2/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">United States</div><div class="no">US 12015712 B2</div><div class="d">Proof of View (NFT) · 2024</div></a>
+<a class="fam" href="https://robertjamesmarkhain.com/patents/us11893638b2/" target="_blank" rel="noopener"><span class="arr">↗</span><div class="c">United States</div><div class="no">US 11893638 B2</div><div class="d">Content Stake · 2024</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="inventor" id="inventor">
+  <div class="wrap">
+    <div class="monogram reveal"><b>RJ</b><small>Engineer · Inventor</small></div>
+    <div class="reveal d1">
+      <div class="eyebrow">The inventor</div>
+      <h2>Robert James <em>Mark Hain</em></h2>
+      <p>Known as RJ Mark, he is an engineer and inventor. In 2014 he founded DingIt.tv in London, a live esports streaming platform, and went on to invent Proof of View, first filed in February 2018, to make online video views provable.</p>
+      <p>His patents are granted in the United States, Japan, South Korea, Eurasia, the United Kingdom and China, each naming him as sole inventor. He also mentors engineers and first-time founders who want to turn an idea into an invention.</p>
+      <div class="credentials">
+        <div><b>2014</b><small>Founded DingIt.tv</small></div>
+        <div><b>2018</b><small>Proof of View first filed</small></div>
+        <div><b>6</b><small>Patent jurisdictions</small></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-metal" href="https://robertjamesmarkhain.com/" target="_blank" rel="noopener">robertjamesmarkhain.com ↗</a>
+        <a class="btn btn-line" href="https://robertjamesmarkhain.com/patents/" target="_blank" rel="noopener">All patents</a>
+        <a class="btn btn-line" href="https://robertjamesmarkhain.com/contact/" target="_blank" rel="noopener">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span style="font-family:var(--serif);font-size:20px;color:#fff">Proof of View · JP 7668747 B2</span><br>
+      © <span id="yr"></span> Robert James Mark Hain · <a href="https://robertjamesmarkhain.com/" target="_blank" rel="noopener">robertjamesmarkhain.com</a>
+      <p class="disc">This page is a plain-language summary for general information only. The granted claims, as published by the Japan Patent Office, define the scope of protection.</p>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// hero particles orbiting the core
+(function(){
+  const g=document.getElementById('orbit');if(!g||RM)return;const NS='http://www.w3.org/2000/svg';const dots=[];
+  for(let i=0;i<22;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',i%4?2.2:3.4);
+    c.setAttribute('fill',i%4?'#ffffff':'#C2A36B');g.appendChild(c);
+    dots.push({el:c,a:Math.random()*6.283,r:130+Math.random()*110,s:.0015+Math.random()*.003});}
+  (function tick(){dots.forEach(d=>{d.a+=d.s;d.r-=.22;if(d.r<108)d.r=240;
+    d.el.setAttribute('cx',250+Math.cos(d.a)*d.r);d.el.setAttribute('cy',250+Math.sin(d.a)*d.r);
+    d.el.setAttribute('opacity',Math.min(.9,(d.r-108)/50));});requestAnimationFrame(tick);})();
+})();
+
+// demonstration: SHA-256 hash chain
+const DEMO={make:(n,p)=>({id:n,user:p(['u_7f3a','u_19bc','u_a04e','u_5d21','u_c3f8','u_88e0']),video:p(['vid_launch','vid_finals','vid_review','vid_trailer'])}),
+ label:it=>`#${it.id} ${it.user} → ${it.video}`, tamper:it=>{it.video='vid_FAKE'}, chunkLabel:'Chunk hash (anchored)',
+ good:(b,t)=>`All ${b} blocks verified. ${t} views match the hashes anchored on the chain.`,
+ bad:k=>`Tampering detected in ${k} block${k>1?'s':''}. The view log no longer matches the anchored hash.`};
+const enc=new TextEncoder();
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',enc.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const short=h=>h.slice(0,10)+'…'+h.slice(-6);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let pending=[],blocks=[],n=0;const $=id=>document.getElementById(id);
+function addOne(){n++;const it=DEMO.make(n,pick);it.t=new Date().toISOString().slice(11,19);pending.push(it);
+  const d=document.createElement('div');d.className='new';d.textContent=`${it.t}  ${DEMO.label(it)}`;$('log').prepend(d);$('pendingCount').textContent=pending.length;}
+const fmt=it=>JSON.stringify([it.id,DEMO.label(it),it.t]);
+async function seal(){if(!pending.length){addOne();addOne();addOne();}
+  const items=pending.map(x=>({...x,tampered:false}));pending=[];$('pendingCount').textContent=0;
+  const prev=blocks.length?blocks[blocks.length-1].hash:'0'.repeat(64);
+  const chunkHash=await sha(items.map(fmt).join('\n'));const hash=await sha(prev+chunkHash);
+  blocks.push({items,prev,chunkHash,hash});await render();const c=$('chain');c.scrollTo({left:c.scrollWidth,behavior:'smooth'});}
+async function verify(){const r=[];let prev='0'.repeat(64);
+  for(const b of blocks){const ch=await sha(b.items.map(fmt).join('\n'));const h=await sha(prev+ch);r.push(ch===b.chunkHash&&b.prev===prev&&h===b.hash);prev=b.hash;}return r;}
+async function render(){const c=$('chain'),vd=$('verdict');
+  if(!blocks.length){c.innerHTML='<div class="empty">No blocks yet. Add entries and seal them to begin the chain.</div>';vd.className='verdict';vd.textContent='Waiting for the first block.';return}
+  const ok=await verify();c.innerHTML='';
+  blocks.forEach((b,i)=>{if(i){const l=document.createElement('div');l.className='link';l.innerHTML='<svg width="24" height="10" viewBox="0 0 24 10"><path d="M0 5h20M16 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';c.appendChild(l)}
+    const el=document.createElement('div');el.className='block '+(ok[i]?'ok':'broken');
+    el.innerHTML=`<div class="hd">Block ${String(i+1).padStart(2,'0')}<span class="st">${ok[i]?'Verified':'Mismatch'}</span></div>
+      <label>Previous hash</label><code>${short(b.prev)}</code><label>${DEMO.chunkLabel}</label><code>${short(b.chunkHash)}</code><label>Block hash</label><code>${short(b.hash)}</code>
+      <div class="items">${b.items.map((it,j)=>`<span data-b="${i}" data-j="${j}" class="${it.tampered?'t':''}" title="Click to tamper">${DEMO.label(it)}</span>`).join('')}</div>`;c.appendChild(el);});
+  const bad=ok.filter(x=>!x).length,total=blocks.reduce((s,b)=>s+b.items.length,0);
+  if(bad){vd.className='verdict badv';vd.textContent=DEMO.bad(bad)}else{vd.className='verdict good';vd.textContent=DEMO.good(blocks.length,total)}}
+$('chain').addEventListener('click',async e=>{const s=e.target.closest('span[data-b]');if(!s)return;const it=blocks[+s.dataset.b].items[+s.dataset.j];
+  if(!it.tampered){it._o=JSON.stringify(it);DEMO.tamper(it);it.tampered=true}else{Object.assign(it,JSON.parse(it._o));it.tampered=false}await render();});
+$('addOne').onclick=addOne;$('addTen').onclick=()=>{for(let i=0;i<10;i++)addOne()};$('seal').onclick=seal;
+$('reset').onclick=()=>{pending=[];blocks=[];n=0;$('log').innerHTML='';$('pendingCount').textContent=0;render()};
+(async()=>{for(let i=0;i<4;i++)addOne();await seal();for(let i=0;i<3;i++)addOne();await seal();})();
+
+// stake calculator (where present)
+(function(){const v=$('cViews');if(!v)return;const r=$('cRate'),p=$('cPct');
+  const f=x=>x>=1e6?(x/1e6).toFixed(x>=1e7?0:1)+'M':x>=1e3?(x/1e3).toFixed(0)+'K':String(x);
+  const money=x=>'$'+(x>=1e6?(x/1e6).toFixed(2)+'M':x>=1e3?(x/1e3).toFixed(1)+'K':x.toFixed(0));
+  function up(){const views=+v.value,rate=+r.value,pct=+p.value;const val=views/1000*rate;
+    $('oViews').textContent=f(views);$('oRate').textContent='$'+rate;$('oPct').textContent=pct+'%';
+    $('oVal').textContent=money(val);$('oStake').textContent=money(val*pct/100);}
+  [v,r,p].forEach(x=>x.addEventListener('input',up));up();})();
+</script>
+</body>
+</html>
