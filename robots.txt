@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://povforjp-7668747.vercel.app/sitemap.xml
