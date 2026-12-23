@@ -1,0 +1,24 @@
+# Proof of View: Japanese patent JP 7668747 B2, by Robert James Mark Hain (RJ Mark)
+
+> Japanese patent for Proof of View, an invention by Robert James Mark Hain, known professionally as RJ Mark. Granted by the Japan Patent Office on 25 April 2025.
+
+Proof of View records video view events, groups the records, turns each group into a fingerprint (a hash) and adds it to a public blockchain, so the view records can be checked later. The claims of this Japanese patent use verified views to value a content channel and to offer stakes in it.
+
+## Key facts
+- Title: System and method for Proof of View via blockchain
+- Number: JP 7668747 B2 (JP7668747B2)
+- Inventor: Robert James Mark Hain (only named inventor)
+- Filed: 17 March 2021, from international application PCT/IB2021/052243
+- Granted: 25 April 2025, Japan Patent Office
+- Family: Proof of View, also granted in the United States, South Korea and Eurasia
+
+## Pages
+- [What the patent is](https://povforjp-7668747.vercel.app/): plain-English explanation of JP 7668747 B2
+- [How a view is verified](https://povforjp-7668747.vercel.app/#how): the method, step by step
+- [Questions and answers](https://povforjp-7668747.vercel.app/#faq): short answers about the patent
+- [About the inventor](https://povforjp-7668747.vercel.app/#inventor): Robert James Mark Hain
+
+## Sources
+- [RJ Mark's official page on this patent](https://robertjamesmarkhain.com/patents/jp7668747b2/)
+- [All his patents](https://robertjamesmarkhain.com/patents/)
+- [Google Patents record](https://patents.google.com/patent/JP7668747B2/en)
